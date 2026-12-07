@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "594238950107",
+    "project_id": "mynagarpalika-app",
+    "storage_bucket": "mynagarpalika-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:594238950107:android:cf35e52b4664b4dc839afe",
+        "android_client_info": {
+          "package_name": "com.example.nagarsetu"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD7v83VvgovzlkSPGEkE3YuZ96_3C7qnSg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:594238950107:android:bf027d4439537a5b839afe",
+        "android_client_info": {
+          "package_name": "com.example.nagarsetu_admin"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD7v83VvgovzlkSPGEkE3YuZ96_3C7qnSg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

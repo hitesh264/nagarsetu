@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>IIT Roorkee — SCAM 1992: Stock-Market Lessons</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* ---------- A3 PRINT & THEME ---------- */
+@page { size: A3 portrait; margin: 8mm; }
+:root{
+  --bg:#0b1020;
+  --card:#111735;
+  --ink:#e8edff;
+  --muted:#a9b4da;
+  --line:#233064;
+  --accent:#4fe3a0;    /* bullish green */
+  --accent-2:#ffcc66;  /* highlight */
+  --danger:#ff667a;    /* bearish red */
+  --radius:16px;
+  --shadow: 0 8px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+}
+
+/* A3 canvas for screen preview (exact size) */
+.a3{
+  width: 297mm; height: 420mm; margin:0 auto;
+  position:relative; overflow:hidden;
+  background:
+    linear-gradient(180deg, rgba(13,20,48,.85), rgba(13,20,48,.98)),
+    radial-gradient(1100px 480px at 75% 0%, rgba(79,227,160,.08), transparent 60%),
+    radial-gradient(900px 520px at 20% 20%, rgba(255,204,102,.06), transparent 60%),
+    var(--bg);
+  print-color-adjust:exact; -webkit-print-color-adjust:exact;
+  -moz-print-color-adjust:exact;
+  padding: 10mm;
+}
+
+/* faint trading grid backdrop */
+.grid{
+  position:absolute; inset:0; pointer-events:none; opacity:.25;
+  background-image:
+    linear-gradient(#1a2452 1px, transparent 1px),
+    linear-gradient(90deg, #1a2452 1px, transparent 1px);
+  background-size: 18mm 18mm, 18mm 18mm;
+}
+
+/* stylized candlestick SVG layer */
+.candles{
+  position:absolute; inset:0; pointer-events:none; opacity:.16;
+  background-repeat:no-repeat; background-size:1200px auto;
+  background-position: 70% 18%;
+  /* lightweight inline SVG as data URL */
+  background-image: url('data:image/svg+xml;utf8,\
+  <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360">\
+    <g stroke-width="6" stroke-linecap="round">\
+      <g stroke="%234fe3a0">\
+        <line x1="60" y1="60" x2="60" y2="240"/><rect x="42" y="110" width="36" height="90" fill="%234fe3a0"/>\
+        <line x1="240" y1="80" x2="240" y2="260"/><rect x="222" y="130" width="36" height="70" fill="%234fe3a0"/>\
+        <line x1="420" y1="70" x2="420" y2="220"/><rect x="402" y="90" width="36" height="90" fill="%234fe3a0"/>\
+      </g>\
+      <g stroke="%23ff667a">\
+        <line x1="150" y1="80" x2="150" y2="300"/><rect x="132" y="170" width="36" height="80" fill="%23ff667a"/>\
+        <line x1="330" y1="90" x2="330" y2="280"/><rect x="312" y="160" width="36" height="70" fill="%23ff667a"/>\
+        <line x1="510" y1="110" x2="510" y2="300"/><rect x="492" y="190" width="36" height="70" fill="%23ff667a"/>\
+      </g>\
+    </g>\
+    <polyline fill="none" stroke="%234fe3a0" stroke-width="4" points="0,300 80,220 160,260 240,210 320,250 400,200 480,230 560,180 640,210 720,170 800,200 880,150 960,180 1040,140 1120,160 1200,130"/>\
+  </svg>');
+}
+
+/* ---------- HEADER ---------- */
+.header{
+  display:grid; grid-template-columns: 38mm 1fr; gap:10mm;
+  align-items:center; margin-bottom: 8mm;
+}
+.logo{
+  height:38mm; border:1.4px dashed #345; border-radius:12px;
+  display:grid; place-items:center; color:var(--muted); font-weight:700;
+  background:#0f1636; box-shadow: inset 0 0 0 1px #22305a;
+}
+.headings h1{
+  font-family:"Playfair Display", serif; font-weight:800;
+  font-size: 22mm; line-height: .98; margin:.2em 0 .06em;
+  letter-spacing:.2px;
+}
+.sub{
+  display:flex; gap:6mm; flex-wrap:wrap; align-items:center;
+  color:var(--muted); font-weight:600;
+}
+.tag{ padding:3mm 5mm; border-radius:999px; border:1px solid var(--line); background:#0f1636; }
+
+/* ---------- TITLE BLOCK ---------- */
+.title-card{
+  background: linear-gradient(180deg, #101739cc, #0f1636e6);
+  border:1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 8mm;
+  margin-bottom: 8mm;
+}
+.title-card h2{
+  margin:0 0 2mm; font-size: 10mm; font-family:"Playfair Display",serif; font-weight:800;
+}
+.title-card p{ margin:0; color:var(--muted) }
+
+/* ---------- TWO-COL SECTION ---------- */
+.cols{
+  display:grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin-bottom: 8mm;
+}
+.panel{
+  background: linear-gradient(180deg, #0f1636, #101739);
+  border:1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 6mm;
+}
+.panel h3{
+  margin:0 0 4mm; font-family:"Playfair Display",serif; font-size:8mm; display:flex; gap:4mm; align-items:center;
+}
+.icon{
+  width:8mm; height:8mm; border-radius:2mm; background:#0c1431; display:grid; place-items:center; border:1px solid var(--line);
+}
+.list{ list-style:none; padding:0; margin:0; display:grid; gap:3.8mm }
+.item{
+  background:#0f1636; border:1px solid #1d2958; border-radius:12px; padding:4mm;
+}
+.item b{ color:var(--accent-2) }
+.item p{ margin:.8mm 0 0; color:var(--muted) }
+
+/* ---------- STRIPE QUOTE ---------- */
+.stripe{
+  border:1px solid var(--line); border-radius: 12px; padding: 4mm 6mm; text-align:center;
+  background: linear-gradient(90deg, rgba(79,227,160,.15), transparent 40%, transparent 60%, rgba(255,204,102,.15));
+  margin-bottom: 8mm; font-weight:700;
+}
+
+/* ---------- BOTTOM GRID ---------- */
+.grid3{
+  display:grid; grid-template-columns: 1.2fr .8fr .8fr; gap:6mm;
+}
+.card{
+  background: linear-gradient(180deg, #0f1636, #101739);
+  border:1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding:6mm; min-height: 52mm;
+}
+.card h4{ margin:0 0 3mm; font-size:7mm; font-family:"Playfair Display",serif }
+.bullets{ margin:0; padding-left:5mm; color:var(--muted) }
+.bullets li{ margin:1.2mm 0 }
+
+.footer{
+  margin-top: 7mm; padding-top: 4mm; border-top:1px dashed var(--line);
+  display:flex; justify-content:space-between; gap:4mm; color:var(--muted); flex-wrap:wrap;
+}
+.badge{ border:1px solid var(--line); border-radius:999px; padding:3mm 5mm; background:#0f1636 }
+
+/* ---------- RESPONSIVE (screen preview only) ---------- */
+@media (max-width: 1200px){
+  .a3{ width:100vw; height:auto }
+}
+</style>
+</head>
+<body>
+  <div class="a3">
+    <div class="grid"></div>
+    <div class="candles"></div>
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="logo">IITR LOGO<br/>PLACEHOLDER</div>
+      <div class="headings">
+        <div class="sub">
+          <span class="tag">Indian Institute of Technology Roorkee</span>
+          <span class="tag">Finance · Ethics · Markets</span>
+        </div>
+        <h1>SCAM 1992 — The Big Bull</h1>
+      </div>
+    </header>
+
+    <!-- TITLE / INTRO -->
+    <section class="title-card">
+      <h2>Stock-Market Lessons from a Bubble, a Bull Run, and a Breakdown</h2>
+      <p>
+        The rise of Harshad Mehta revealed how information, leverage and regulatory gaps can inflate markets—
+        and how ethics, transparency and risk controls sustain them. This poster distills clear, exam-ready lessons
+        for business, markets and leadership.
+      </p>
+    </section>
+
+    <!-- TWO COLUMNS -->
+    <section class="cols">
+      <div class="panel">
+        <h3><span class="icon">📈</span>Business & Financial Lessons</h3>
+        <ul class="list">
+          <li class="item"><b>Knowledge is power.</b> Financial literacy opens doors; ignoring fundamentals opens risks. <p><b>Lesson:</b> Learn before you leap.</p></li>
+          <li class="item"><b>Ambition without ethics = collapse.</b> Drive builds momentum; greed destroys it. <p><b>Lesson:</b> Balance growth with values.</p></li>
+          <li class="item"><b>Manipulation has costs.</b> Loopholes bring short wins and long damage. <p><b>Lesson:</b> Transparency sustains trust.</p></li>
+          <li class="item"><b>Diversify and de-risk.</b> One crowded bet can sink portfolios. <p><b>Lesson:</b> Hedge exposure and spread risk.</p></li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h3><span class="icon">🧭</span>Ethical & Leadership Lessons</h3>
+        <ul class="list">
+          <li class="item"><b>The cost of shortcuts.</b> Fast wealth often bypasses legality and learning. <p><b>Lesson:</b> Sustainable success needs patience and principles.</p></li>
+          <li class="item"><b>Power with responsibility.</b> Influence without integrity harms systems beyond self. <p><b>Lesson:</b> Ethical leadership protects people and profits.</p></li>
+          <li class="item"><b>Learn from failure.</b> Downfall shows what not to do. <p><b>Lesson:</b> Every crisis is a classroom.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- QUOTE STRIPE -->
+    <div class="stripe">“Stock doesn’t grow, the <span style="color:var(--accent)">faith of people</span> in the stock grows.”</div>
+
+    <!-- BOTTOM GRID -->
+    <section class="grid3">
+      <div class="card">
+        <h4>Market Mechanics (Simplified)</h4>
+        <ul class="bullets">
+          <li><b style="color:var(--accent)">Bull signals:</b> liquidity, leverage, sentiment.</li>
+          <li><b style="color:var(--danger)">Bear triggers:</b> fraud exposure, margin stress, policy shock.</li>
+          <li>Reforms: tighter supervision, better disclosure, stronger investor protection.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Final Lessons</h4>
+        <ul class="bullets">
+          <li>Ethics matter more than profit.</li>
+          <li>Learn continuously; verify independently.</li>
+          <li>Transparency builds durable trust.</li>
+          <li>Greed can undo the greatest runs.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Use This Poster</h4>
+        <ul class="bullets">
+          <li>Classroom/club wall print (A3).</li>
+          <li>Case-discussion starter.</li>
+          <li>Quick-revision handout for exams.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="badge">Prepared by: Himanshu (24113059), Himanshi (24113058), Hitesh Meena (24113060), Hitesh Saini (24113061), Ishan Chand (24113062), J. Ganesh (24113064)</div>
+      <div class="badge">Year: 2025 · Course: Finance & Ethics</div>
+    </footer>
+  </div>
+</body>
+</html>
